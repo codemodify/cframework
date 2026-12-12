@@ -1,0 +1,2 @@
+# what this implementation needs from the system
+link  unix  pthread

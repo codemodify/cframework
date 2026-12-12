@@ -1,0 +1,2 @@
+# brick's agent for its Windows test VM: brick build --target windows-amd64
+program  brick-agent

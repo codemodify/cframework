@@ -1,0 +1,2 @@
+# a test program has this block's main and panic functions instead of the runtime's
+replaces  cframework/runtime
