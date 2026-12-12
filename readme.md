@@ -11,6 +11,8 @@ A small set of building blocks for writing C that reads well and runs fast, from
 - **One way to do each thing.** Nothing is kept for compatibility; anything that carries history rather than value
   is rejected.
 
+New here? [samples/tour/main.c](samples/tour/main.c) shows the main ideas in one short file, from numbers to channels.
+
 ## A program
 
 ```c

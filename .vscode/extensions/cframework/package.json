@@ -1,0 +1,41 @@
+{
+	"name": "cframework",
+	"displayName": "cframework",
+	"description": "Colours for C written with cframework: packages, the vocabulary's types, built-ins, errors and {} placeholders",
+	"version": "0.1.0",
+	"publisher": "codemodify",
+	"private": true,
+	"license": "SEE LICENSE IN ../../../license",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/codemodify/cframework.git"
+	},
+	"engines": {
+		"vscode": "^1.89.0"
+	},
+	"categories": [
+		"Programming Languages"
+	],
+	"contributes": {
+		"grammars": [
+			{
+				"scopeName": "cframework.injection",
+				"path": "./syntaxes/cframework.tmLanguage.json",
+				"injectTo": [
+					"source.c",
+					"source.cpp",
+					"text.html.markdown"
+				]
+			},
+			{
+				"scopeName": "cframework.placeholders.injection",
+				"path": "./syntaxes/placeholders.tmLanguage.json",
+				"injectTo": [
+					"source.c",
+					"source.cpp",
+					"text.html.markdown"
+				]
+			}
+		]
+	}
+}

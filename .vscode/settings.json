@@ -1,0 +1,16 @@
+{
+	// cframework's headers are C, and so are the links to them without the .h
+	"files.associations": {
+		"*.h": "c",
+		"**/cframework/cframework/**": "c"
+	},
+	// FormatInt(…) and the like step back, so the values in them stand out
+	"editor.tokenColorCustomizations": {
+		"textMateRules": [
+			{
+				"scope": "support.function.format.cframework",
+				"settings": { "foreground": "#8b949e" }
+			}
+		]
+	}
+}

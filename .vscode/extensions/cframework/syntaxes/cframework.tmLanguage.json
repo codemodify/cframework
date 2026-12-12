@@ -1,0 +1,140 @@
+{
+	"scopeName": "cframework.injection",
+	"injectionSelector": "L:source.c -comment -string, L:source.cpp -comment -string, L:meta.embedded.block.c -comment -string",
+	"patterns": [
+		{
+			"match": "\\b(Deferred)\\s*\\(\\s*(?:(atomic|blake3|channels|chrono|commandline|dns|entropy|errors|eventloop|exec|filepath|locks|logs|memory|net|os|runtime|strconv|strings|tasks|testing|threads|workers)\\s*,\\s*)?(\\w+)\\s*(?=\\))",
+			"captures": {
+				"1": {
+					"name": "keyword.control.cframework"
+				},
+				"2": {
+					"name": "entity.name.namespace.cframework"
+				},
+				"3": {
+					"name": "entity.name.function.call.cframework"
+				}
+			}
+		},
+		{
+			"match": "(?<![\\w.]|->)(atomic|blake3|channels|chrono|commandline|dns|entropy|errors|eventloop|exec|filepath|locks|logs|memory|net|os|runtime|strconv|strings|tasks|testing|threads|workers)(\\.)([A-Z]\\w*)(?=\\s*\\()",
+			"captures": {
+				"1": {
+					"name": "entity.name.namespace.cframework"
+				},
+				"2": {
+					"name": "punctuation.separator.dot-access.cframework"
+				},
+				"3": {
+					"name": "entity.name.function.call.cframework"
+				}
+			}
+		},
+		{
+			"match": "(?<![\\w.]|->)(atomic|blake3|channels|chrono|commandline|dns|entropy|errors|eventloop|exec|filepath|locks|logs|memory|net|os|runtime|strconv|strings|tasks|testing|threads|workers)(\\.)([A-Z]\\w*)\\b",
+			"captures": {
+				"1": {
+					"name": "entity.name.namespace.cframework"
+				},
+				"2": {
+					"name": "punctuation.separator.dot-access.cframework"
+				},
+				"3": {
+					"name": "variable.other.constant.cframework"
+				}
+			}
+		},
+		{
+			"match": "\\b(DefineError|DeclareError)\\s*\\(\\s*(\\w+)",
+			"captures": {
+				"1": {
+					"name": "keyword.control.cframework"
+				},
+				"2": {
+					"name": "variable.other.constant.cframework"
+				}
+			}
+		},
+		{
+			"match": "\\b(Define(?:Ref|Array|ArrayFunctions|Channel))\\s*\\(\\s*(\\w+)",
+			"captures": {
+				"1": {
+					"name": "keyword.control.cframework"
+				},
+				"2": {
+					"name": "entity.name.type.cframework"
+				}
+			}
+		},
+		{
+			"match": "(?<![\\w.]|->)(NewArrayOf)\\s*\\(\\s*(\\w+)",
+			"captures": {
+				"1": {
+					"name": "support.function.builtin.cframework"
+				},
+				"2": {
+					"name": "entity.name.type.cframework"
+				}
+			}
+		},
+		{
+			"match": "(?<![\\w.]|->)(NewValue)(\\s*\\([^(),]*,\\s*)([A-Za-z_]\\w*)(?=\\s*\\))",
+			"captures": {
+				"1": {
+					"name": "support.function.builtin.cframework"
+				},
+				"3": {
+					"name": "entity.name.type.cframework"
+				}
+			}
+		},
+		{
+			"match": "(?<![\\w.]|->)(Format(?:ted|[A-Z]\\w*))(?=\\s*\\()",
+			"name": "support.function.format.cframework"
+		},
+		{
+			"match": "(?<![\\w.]|->)(?:Ensure|Panic)(?=\\s*\\()",
+			"name": "keyword.control.cframework"
+		},
+		{
+			"match": "(?<![\\w.]|->)(?:len|at|part|append|S|NewStringOf|NewCommand|New\\w+Option|DeleteValue|BytesOf|StringOfBytes|Take|Test|Check|CheckPanics)(?=\\s*\\()",
+			"name": "support.function.builtin.cframework"
+		},
+		{
+			"match": "(?<![\\w.]|->)nil\\b",
+			"name": "constant.language.nil.cframework"
+		},
+		{
+			"match": "(?<![\\w.]|->)(?:u?int(?:8|16|32|64)|[ui]size)(?:Min|Max)\\b",
+			"name": "support.constant.cframework"
+		},
+		{
+			"match": "(?<![\\w.]|->)err[A-Z]\\w*\\b(?!\\s*\\()",
+			"name": "variable.other.constant.cframework"
+		},
+		{
+			"match": "(?<![\\w.]|->)(?:u?int(?:8|16|32|64)|float(?:32|64)|[ui]size|uintptr|byte|bool|char|string|error|pointer)(?:(?:Ref|Array|List)(?:MM|MC|CM|CC|Ref)?)?\\b(?!\\s*\\()",
+			"name": "entity.name.type.cframework"
+		},
+		{
+			"match": "(?<![\\w.]|->)[A-Z]\\w*?(?:(?:Ref|Array|List)(?:MM|MC|CM|CC|Ref)?)\\b(?!\\s*\\()",
+			"name": "entity.name.type.cframework"
+		},
+		{
+			"match": "(?<=^\\})(\\s*)([A-Z]\\w*)(?=\\s*;)",
+			"captures": {
+				"2": {
+					"name": "entity.name.type.cframework"
+				}
+			}
+		},
+		{
+			"match": "(?<=\\()[A-Z]\\w*(?=\\)\\s*\\{)",
+			"name": "entity.name.type.cframework"
+		},
+		{
+			"match": "(?<![\\w.]|->)[A-Z]\\w*(?=\\s+(?:const\\s+)?[A-Za-z_]\\w*\\s*[;,=()\\[{])",
+			"name": "entity.name.type.cframework"
+		}
+	]
+}

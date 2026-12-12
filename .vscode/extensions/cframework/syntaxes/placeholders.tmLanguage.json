@@ -1,0 +1,14 @@
+{
+	"scopeName": "cframework.placeholders.injection",
+	"injectionSelector": "L:source.c string.quoted.double, L:source.cpp string.quoted.double, L:meta.embedded.block.c string.quoted.double",
+	"patterns": [
+		{
+			"match": "\\{\\{|\\}\\}",
+			"name": "constant.character.escape.cframework"
+		},
+		{
+			"match": "\\{\\}",
+			"name": "constant.other.placeholder.cframework"
+		}
+	]
+}
